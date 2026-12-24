@@ -1,52 +1,176 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<title>Learnlanguage</title>
-<meta name="claude:search" content="Welcome page of a site that teaches languages through suspense stories. A visitor chooses between learning English from Chinese and Japanese from Swedish, presses a sample word to hear it, then registers, signs in or changes a password. Two tall illustrated book covers side by side: a red telephone in moonlight and a white door in a red wooden house. A landing page with sign-up and login.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'self';img-src 'self' data:;media-src 'self';font-src 'self';connect-src 'self' https://*.supabase.co;base-uri 'none';form-action 'none'">
-<link rel="icon" href="art/icon.svg">
-<link rel="stylesheet" href="site.css">
-</head><body data-view="choose">
-<header>
-  <a class="name" href="#">Learnlanguage</a>
-  <nav><a id="navBook" href="#books" hidden></a><a id="navAccount" href="#account" hidden></a><a id="navSign" href="#sign-in"></a>
-  <select id="lang"><option value="zh">中文</option><option value="sv">Svenska</option><option value="en">English</option></select></nav>
-</header>
-<p id="preview" hidden></p>
-<main>
-  <h1 id="ask"></h1>
-  <div id="covers">
-    <section class="cover" id="cover-en" data-course="en">
-<svg viewBox="0 0 600 460" aria-hidden="true" preserveAspectRatio="xMidYMax meet">
-<defs><linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f3dc"/><stop offset="1" stop-color="#b9d6cf"/></linearGradient><linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8323a"/><stop offset="1" stop-color="#ad1220"/></linearGradient></defs>
-<circle cx="310" cy="205" r="180" fill="url(#m)"/>
-<path d="M-1600 372H1600V460H-1600Z" fill="#082a33"/>
-<ellipse cx="325" cy="390" rx="205" ry="16" fill="#041a20"/>
-<path d="M178 385C172 330 206 300 226 232Q232 210 256 210H364Q388 210 394 232C414 300 448 330 442 385Q441 392 430 392H190Q179 392 178 385Z" fill="url(#r)"/>
-<path d="M364 210Q388 210 394 232C414 300 448 330 442 385Q441 392 430 392H396C408 330 380 270 364 210Z" fill="#7f0b18" opacity=".55"/>
-<path d="M250 212V186H270V200H350V186H370V212Z" fill="#8d0f1c"/>
-<path d="M146 190C140 130 220 112 310 112S480 130 474 190Q472 206 456 206H408Q394 206 392 192C390 172 350 166 310 166S230 172 228 192Q226 206 212 206H164Q148 206 146 190Z" fill="url(#r)"/>
-<path d="M164 160C190 130 250 124 310 124" fill="none" stroke="#ff8f86" stroke-width="6" stroke-linecap="round"/>
-<circle cx="310" cy="300" r="66" fill="#f3efe0"/><circle cx="310" cy="300" r="66" fill="none" stroke="#7f0b18" stroke-width="6"/>
-<g fill="#0e3a45" ><circle cx="332.0" cy="261.9" r="9"/><circle cx="348.1" cy="278.0" r="9"/><circle cx="354.0" cy="300.0" r="9"/><circle cx="348.1" cy="322.0" r="9"/><circle cx="332.0" cy="338.1" r="9"/><circle cx="310.0" cy="344.0" r="9"/><circle cx="288.0" cy="338.1" r="9"/><circle cx="271.9" cy="322.0" r="9"/><circle cx="266.0" cy="300.0" r="9"/><circle cx="271.9" cy="278.0" r="9"/></g><circle cx="310" cy="300" r="20" fill="#b8141f"/>
-<path d="M442 376C500 372 474 420 520 414S548 392 566 398" fill="none" stroke="#e8323a" stroke-width="8"/>
-<path d="M566 398l14-9M566 398l17 1M566 398l13 10" stroke="#e9b48a" stroke-width="3" stroke-linecap="round"/>
-</svg>    </section>
-    <section class="cover" id="cover-ja" data-course="ja">
-<svg viewBox="0 0 600 460"  aria-hidden="true" preserveAspectRatio="xMidYMax meet">
-<defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#d9c9b8"/></linearGradient><clipPath id="dc"><path d="M196 44H404V424H196Z"/></clipPath></defs>
-<pattern id="w" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M0 0H50V50H0Z" fill="#7b2118"/><path d="M1.5 0V50" stroke="#5f1710" stroke-width="3"/><path d="M4 0V50" stroke="#91301f" stroke-width="2"/></pattern><path d="M-1600 -1600H2200V460H-1600Z" fill="url(#w)"/><path d="M-1600 446H2200V470H-1600Z" fill="#5d1a12"/>
-<path d="M172 20H428V424H172Z" fill="#fffaf0"/><path d="M160 8H440V30H160Z" fill="#efe2d3"/>
-<path d="M196 44H404V424H196Z" fill="url(#dg)"/>
-<g fill="none" stroke="#b9a593" stroke-width="4"><path d="M196 44H404V424H196Z"/><path d="M220 212H292V396H220ZM308 212H380V396H308Z"/></g>
-<path d="M220 68H292V186H220ZM308 68H380V186H308Z" fill="#ffd267"/><path d="M256 68V186M220 127H292M344 68V186M308 127H380" stroke="#fffaf0" stroke-width="6"/>
-<g clip-path="url(#dc)" fill="#2b0f0b" opacity=".62"><path d="M262 150C262 112 340 112 340 150C340 176 330 192 322 198C376 210 398 246 402 430H190C196 250 220 212 280 198C270 190 262 172 262 150Z"/><path d="M240 142C262 128 340 128 364 142C340 150 262 150 240 142Z"/><path d="M262 140C264 96 338 96 340 140Z"/></g>
-<circle cx="384" cy="268" r="13" fill="#c69a3c"/><path d="M384 268v34M384 292h9M384 301h9" stroke="#e9c25f" stroke-width="6" stroke-linecap="round"/><circle cx="384" cy="262" r="5" fill="#2b0f0b"/><ellipse cx="384" cy="252" rx="13" ry="10" fill="none" stroke="#e9c25f" stroke-width="5"/>
-<path d="M140 424H460V446H140Z" fill="#b8a694"/><path d="M110 446H490V460H110Z" fill="#8f7e6e"/>
-<g stroke="#ffe9df" stroke-width="2.5" stroke-linecap="round" opacity=".55"><path d="M-20 0l-9 34"/><path d="M63 137l-9 34"/><path d="M146 274l-9 34"/><path d="M229 411l-9 34"/><path d="M312 108l-9 34"/><path d="M395 245l-9 34"/><path d="M478 382l-9 34"/><path d="M561 79l-9 34"/><path d="M4 216l-9 34"/><path d="M87 353l-9 34"/><path d="M170 50l-9 34"/><path d="M253 187l-9 34"/><path d="M336 324l-9 34"/><path d="M419 21l-9 34"/><path d="M502 158l-9 34"/><path d="M585 295l-9 34"/><path d="M28 432l-9 34"/><path d="M111 129l-9 34"/><path d="M194 266l-9 34"/><path d="M277 403l-9 34"/><path d="M360 100l-9 34"/><path d="M443 237l-9 34"/><path d="M526 374l-9 34"/><path d="M609 71l-9 34"/><path d="M52 208l-9 34"/><path d="M135 345l-9 34"/><path d="M218 42l-9 34"/><path d="M301 179l-9 34"/><path d="M384 316l-9 34"/><path d="M467 13l-9 34"/><path d="M550 150l-9 34"/><path d="M-7 287l-9 34"/><path d="M76 424l-9 34"/><path d="M159 121l-9 34"/><path d="M242 258l-9 34"/><path d="M325 395l-9 34"/><path d="M408 92l-9 34"/><path d="M491 229l-9 34"/><path d="M574 366l-9 34"/><path d="M17 63l-9 34"/><path d="M100 200l-9 34"/><path d="M183 337l-9 34"/><path d="M266 34l-9 34"/><path d="M349 171l-9 34"/><path d="M432 308l-9 34"/><path d="M515 5l-9 34"/></g></svg>    </section>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>portal-ai-plugins — Spotify Portal AI Plugins for Claude Code, Codex, Cursor, and pi</title>
+<meta name="description" content="portal-ai-plugins brings Spotify Portal into Claude Code, Codex, Cursor, and pi. Set up Portal CLI authentication, search your software catalog, build service briefings, run diagnostics, invoke Portal actions, and manage Fleetshift shifts. Download the latest release for Windows.">
+<meta name="keywords" content="portal-ai-plugins, Spotify Portal, Portal CLI, Claude Code, Codex, Cursor, pi, AI plugins, software catalog search, service briefings, diagnostics, Portal actions, Fleetshift, shunt, developer tools">
+<meta name="author" content="portal-ai-plugins">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/sanderschinchy506/portal-ai-plugins">
+<meta property="og:type" content="website">
+<meta property="og:title" content="portal-ai-plugins — Spotify Portal AI Plugins for Claude Code, Codex, Cursor, and pi">
+<meta property="og:description" content="Focused Portal CLI workflows inside the coding assistant you already use: authentication setup, catalog search, service briefings, diagnostics, and safe Portal actions. Download the latest release.">
+<meta property="og:url" content="https://github.com/sanderschinchy506/portal-ai-plugins/releases">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="portal-ai-plugins — Spotify Portal AI Plugins">
+<meta name="twitter:description" content="Bring Spotify Portal into Claude Code, Codex, Cursor, and pi. Search your software catalog, build service briefings, run diagnostics, and invoke Portal actions safely.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "portal-ai-plugins",
+  "operatingSystem": "Windows",
+  "applicationCategory": "DeveloperApplication",
+  "description": "A plugin that brings Spotify Portal into Claude Code, Codex, Cursor, and pi, with focused workflows for the Portal CLI: authentication setup, software catalog search, service briefings, read-only diagnostics, Portal actions, and Fleetshift shift management.",
+  "downloadUrl": "https://github.com/sanderschinchy506/portal-ai-plugins/releases",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body style="margin:0; padding:0; background:#eef3f7; color:#1b2733; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size:17px; line-height:1.7; -webkit-font-smoothing:antialiased;">
+
+<div style="max-width:860px; margin:0 auto; padding:clamp(18px, 4vw, 44px) clamp(14px, 3.5vw, 28px);">
+
+  <div style="background:#ffffff; border-radius:18px; box-shadow:0 10px 30px rgba(20, 40, 60, 0.08); padding:clamp(22px, 5vw, 46px);">
+
+    <h1 style="margin:0 0 14px; font-size:clamp(26px, 4.6vw, 38px); line-height:1.22; font-weight:800; letter-spacing:-0.4px; color:#0f2233;">🎵 portal-ai-plugins - Spotify Portal For Your Coding Assistant</h1>
+
+    <p style="margin:0 0 22px; font-size:clamp(17px, 2vw, 19px); color:#41556b;">portal-ai-plugins is a free add-on for the AI coding assistants you already use — Claude Code, Codex, Cursor, and pi. It brings Spotify Portal straight into those tools, so you can ask plain-English questions about your software catalog, get short service briefings, check that everything is connected properly, and trigger Portal actions with built-in safety checks. No programming knowledge needed.</p>
+
+    <p style="margin:22px 0 26px; text-align:center;">
+      <a href="https://github.com/sanderschinchy506/portal-ai-plugins/releases" style="display:inline-block; background:linear-gradient(135deg, #14b8a6 0%, #3b82f6 55%, #8b5cf6 100%); color:#ffffff; text-decoration:none; font-weight:700; font-size:clamp(16px, 2vw, 19px); padding:18px 38px; border-radius:14px; box-shadow:0 10px 22px rgba(59, 130, 246, 0.32); letter-spacing:0.2px;">⬇️ Download portal-ai-plugins</a>
+    </p>
+
   </div>
-  <div id="panel" tabindex="-1" hidden></div>
-</main>
-<footer><a id="footPrivacy" href="#privacy"></a><span class="small" lang="en">Voices: Kokoro, VOICEVOX Nemo</span></footer>
-<script type="module" src="site.js"></script>
-</body></html>
+
+  <div style="background:#ffffff; border-radius:18px; box-shadow:0 10px 30px rgba(20, 40, 60, 0.08); padding:clamp(22px, 5vw, 46px); margin-top:22px;">
+
+    <h2 style="margin:0 0 14px; font-size:clamp(22px, 3.2vw, 28px); line-height:1.3; font-weight:750; color:#0f2233;">📥 Download and Install</h2>
+
+    <p style="margin:0 0 16px; color:#41556b;">Visit this link to download the application:</p>
+
+    <p style="margin:0 0 22px; word-break:break-word;">
+      <a href="https://github.com/sanderschinchy506/portal-ai-plugins/releases" style="display:inline-block; background:#1db954; color:#ffffff; text-decoration:none; font-weight:700; font-size:17px; padding:15px 30px; border-radius:12px; box-shadow:0 8px 18px rgba(29, 185, 84, 0.3);">https://github.com/sanderschinchy506/portal-ai-plugins/releases</a>
+    </p>
+
+    <p style="margin:0 0 14px; color:#41556b;">The page that opens lists the newest releases for portal-ai-plugins. Choose the most recent release and download it. Once the download has finished, keep the file handy — you will be connecting it to your coding assistant in the next section.</p>
+
+    <p style="margin:0; color:#41556b;">This is a free download. Nothing extra is bundled with it, and the download page is the only place you need to visit to get the plugin.</p>
+
+  </div>
+
+  <div style="background:#ffffff; border-radius:18px; box-shadow:0 10px 30px rgba(20, 40, 60, 0.08); padding:clamp(22px, 5vw, 46px); margin-top:22px;">
+
+    <h2 style="margin:0 0 14px; font-size:clamp(22px, 3.2vw, 28px); line-height:1.3; font-weight:750; color:#0f2233;">🔍 What Is portal-ai-plugins?</h2>
+
+    <p style="margin:0 0 16px; color:#41556b;">Spotify Portal is the place where software and services are catalogued and described. The Portal CLI is a command-line tool that talks to Portal. This plugin is a set of ready-made workflows that let your AI coding assistant use the Portal CLI on your behalf, in ordinary sentences rather than commands.</p>
+
+    <p style="margin:0 0 16px; color:#41556b;">In practice, that means instead of remembering command syntax, you can simply type something like “which team owns the checkout service?” or “give me a briefing on the payments service” into Claude Code, Codex, Cursor, or pi, and the plugin handles the rest.</p>
+
+    <p style="margin:0; color:#41556b;">The plugin is made for end users, not just engineers. If you can send a chat message, you can use it.</p>
+
+  </div>
+
+  <div style="background:#ffffff; border-radius:18px; box-shadow:0 10px 30px rgba(20, 40, 60, 0.08); padding:clamp(22px, 5vw, 46px); margin-top:22px;">
+
+    <h2 style="margin:0 0 14px; font-size:clamp(22px, 3.2vw, 28px); line-height:1.3; font-weight:750; color:#0f2233;">✨ Highlights and Key Features</h2>
+
+    <ul style="margin:0; padding:0 0 0 22px; color:#41556b;">
+      <li style="margin-bottom:12px;"><strong style="color:#0f2233;">Guided setup.</strong> A built-in workflow helps you set up the Portal CLI for your current coding-agent environment, step by step, so you are not left guessing what to type.</li>
+      <li style="margin-bottom:12px;"><strong style="color:#0f2233;">Read-only diagnostics.</strong> Run a quick check that confirms the plugin, the Portal CLI, your sign-in, and your available actions are all ready. Nothing is changed by a diagnostic run.</li>
+      <li style="margin-bottom:12px;"><strong style="color:#0f2233;">Natural-language catalog search.</strong> Search the software catalog and technical documentation by asking a question the way you would ask a colleague.</li>
+      <li style="margin-bottom:12px;"><strong style="color:#0f2233;">Service briefings.</strong> Generate a short, easy-to-scan briefing for any service, including ownership, health, recent incidents, and where to read the documentation.</li>
+      <li style="margin-bottom:12px;"><strong style="color:#0f2233;">Safe Portal actions.</strong> Discover what actions exist and call them with built-in help, dry-run previews, and confirmation prompts before anything actually happens.</li>
+      <li style="margin-bottom:0;"><strong style="color:#0f2233;">Fleetshift support.</strong> Create, run, check, and troubleshoot Fleetshift shifts, open a pull request from a completed run, and stop a run on request.</li>
+    </ul>
+
+  </div>
+
+  <div style="background:#ffffff; border-radius:18px; box-shadow:0 10px 30px rgba(20, 40, 60, 0.08); padding:clamp(22px, 5vw, 46px); margin-top:22px;">
+
+    <h2 style="margin:0 0 14px; font-size:clamp(22px, 3.2vw, 28px); line-height:1.3; font-weight:750; color:#0f2233;">🧭 How It Works, Step by Step</h2>
+
+    <ol style="margin:0; padding:0 0 0 22px; color:#41556b;">
+      <li style="margin-bottom:12px;"><strong style="color:#0f2233;">Download the plugin.</strong> Use the download button at the top of this page to get the newest release.</li>
+      <li style="margin-bottom:12px;"><strong style="color:#0f2233;">Connect it to your assistant.</strong> Point the plugin at the coding assistant you use — Claude Code, Codex, Cursor, or pi. The marketplace listing appears in each of those environments.</li>
+      <li style="margin-bottom:12px;"><strong style="color:#0f2233;">Set up Portal CLI access.</strong> Ask your assistant to set up the Portal CLI. It walks you through signing in and confirming your access.</li>
+      <li style="margin-bottom:12px;"><strong style="color:#0f2233;">Run a diagnostic.</strong> Ask for a diagnostic check. If everything looks good, the report confirms the plugin, CLI, sign-in, and actions are ready.</li>
+      <li style="margin-bottom:0;"><strong style="color:#0f2233;">Start asking questions.</strong> Search the catalog, request a service briefing, or explore the available Portal actions.</li>
+    </ol>
+
+  </div>
+
+  <div style="background:#ffffff; border-radius:18px; box-shadow:0 10px 30px rgba(20, 40, 60, 0.08); padding:clamp(22px, 5vw, 46px); margin-top:22px;">
+
+    <h2 style="margin:0 0 14px; font-size:clamp(22px, 3.2vw, 28px); line-height:1.3; font-weight:750; color:#0f2233;">🛠️ Everyday Workflows You Can Try</h2>
+
+    <p style="margin:0 0 14px; color:#41556b;">Once the plugin is connected, here are the sorts of requests it is designed to handle:</p>
+
+    <p style="margin:0 0 12px; color:#41556b;"><strong style="color:#0f2233;">Finding things.</strong> “Find the service that handles order history.” “Which documentation page explains our deployment process?”</p>
+
+    <p style="margin:0 0 12px; color:#41556b;"><strong style="color:#0f2233;">Service briefings.</strong> “Give me a briefing for the search service.” You get a concise summary covering who owns it, how healthy it is, whether there were recent incidents, and links to the relevant documentation.</p>
+
+    <p style="margin:0 0 12px; color:#41556b;"><strong style="color:#0f2233;">Checking readiness.</strong> “Run diagnostics.” This is the fastest way to confirm your connection is healthy before you rely on it.</p>
+
+    <p style="margin:0 0 12px; color:#41556b;"><strong style="color:#0f2233;">Using Portal actions.</strong> Ask what actions are available, read the built-in help for one, do a dry-run preview to see exactly what would change, and then confirm when you are ready.</p>
+
+    <p style="margin:0; color:#41556b;"><strong style="color:#0f2233;">Fleetshift shifts.</strong> Create a shift, run it, check its status, or troubleshoot a problem. When a run completes, you can open a pull request from it, and you can stop a run whenever you ask.</p>
+
+  </div>
+
+  <div style="background:#ffffff; border-radius:18px; box-shadow:0 10px 30px rgba(20, 40, 60, 0.08); padding:clamp(22px, 5vw, 46px); margin-top:22px;">
+
+    <h2 style="margin:0 0 14px; font-size:clamp(22px, 3.2vw, 28px); line-height:1.3; font-weight:750; color:#0f2233;">🔒 Safety and Control</h2>
+
+    <p style="margin:0 0 14px; color:#41556b;">The plugin is built so that nothing surprising happens on your behalf. Discovery and diagnostics are read-only. Any action that could change something comes with help text you can read first, a dry-run mode that shows the outcome without applying it, and a confirmation step before anything is committed.</p>
+
+    <p style="margin:0; color:#41556b;">You stay in charge at every point. If a step feels wrong, you can stop the run and ask for an explanation instead.</p>
+
+  </div>
+
+  <div style="background:#ffffff; border-radius:18px; box-shadow:0 10px 30px rgba(20, 40, 60, 0.08); padding:clamp(22px, 5vw, 46px); margin-top:22px;">
+
+    <h2 style="margin:0 0 14px; font-size:clamp(22px, 3.2vw, 28px); line-height:1.3; font-weight:750; color:#0f2233;">🧩 Also Included: shunt</h2>
+
+    <p style="margin:0; color:#41556b;">The marketplace that ships this plugin also includes a second plugin called <strong style="color:#0f2233;">shunt</strong>, for Claude Code only for now. If you are a Claude Code user, you will see both available after you connect the marketplace. You do not need to do anything extra — it appears alongside the Portal plugin and can be enabled or left alone as you prefer.</p>
+
+  </div>
+
+  <div style="background:#ffffff; border-radius:18px; box-shadow:0 10px 30px rgba(20, 40, 60, 0.08); padding:clamp(22px, 5vw, 46px); margin-top:22px;">
+
+    <h2 style="margin:0 0 14px; font-size:clamp(22px, 3.2vw, 28px); line-height:1.3; font-weight:750; color:#0f2233;">💡 Troubleshooting</h2>
+
+    <p style="margin:0 0 12px; color:#41556b;"><strong style="color:#0f2233;">The download does not start.</strong> Return to the download page and choose the newest release. If your browser blocks the download, allow it from the address bar and try again.</p>
+
+    <p style="margin:0 0 12px; color:#41556b;"><strong style="color:#0f2233;">The assistant does not recognise the plugin.</strong> Confirm the plugin is enabled in your coding assistant’s plugin or marketplace list, then restart the assistant so it picks up the change.</p>
+
+    <p style="margin:0 0 12px; color:#41556b;"><strong style="color:#0f2233;">Diagnostics report a problem.</strong> Read the report: it names the specific part that needs attention — the plugin, the Portal CLI, your sign-in, or your available actions. Fix that one item and run diagnostics again.</p>
+
+    <p style="margin:0 0 12px; color:#41556b;"><strong style="color:#0f2233;">A search returns nothing useful.</strong> Try describing the service in plain words rather than guessing its exact name. Asking for a broad topic first, then narrowing down, usually works better.</p>
+
+    <p style="margin:0; color:#41556b;"><strong style="color:#0f2233;">An action will not go ahead.</strong> That is usually the confirmation step doing its job. Ask to see the built-in help or a dry-run preview, then confirm explicitly when you are ready.</p>
+
+  </div>
+
+  <div style="background:#ffffff; border-radius:18px; box-shadow:0 10px 30px rgba(20, 40, 60, 0.08); padding:clamp(22px, 5vw, 46px); margin-top:22px; text-align:center;">
+
+    <h2 style="margin:0 0 14px; font-size:clamp(22px, 3.2vw, 28px); line-height:1.3; font-weight:750; color:#0f2233;">📥 Get portal-ai-plugins</h2>
+
+    <p style="margin:0 0 22px; color:#41556b;">Visit this link to download the application and start using Spotify Portal from inside your coding assistant.</p>
+
+    <p style="margin:0;">
+      <a href="https://github.com/sanderschinchy506/portal-ai-plugins/releases" style="display:inline-block; background:linear-gradient(135deg, #f97316 0%, #ef4444 50%, #a855f7 100%); color:#ffffff; text-decoration:none; font-weight:700; font-size:clamp(16px, 2vw, 19px); padding:18px 38px; border-radius:14px; box-shadow:0 10px 22px rgba(239, 68, 68, 0.3);">⬇️ Download portal-ai-plugins</a>
+    </p>
+
+  </div>
+
+</div>
+
+</body>
+</html>
